@@ -10,14 +10,25 @@
     <hr>
     <div class="row">
       <div class="col">
-        <div class="mb-3">
-            
-            <input name="brand" type="text" class="form-control" id="brand"
-            placeholder="Search by car's brand"
+        <form hx-post="{{url_for('search_car')}}"
             hx-target="#result"
-            hx-get="{{url_for('search_car')}}"
-            hx-trigger="input changed delay:0.5s">
-          </div>
+            hx-trigger="submit">
+            <div class="input-group mb-3">
+                
+                  <input name="brand" type="text" class="form-control" id="brand"
+                  placeholder="Search by car's brand"
+                  >
+                  <!-- <input name="brand" type="text" class="form-control" id="brand"
+                  placeholder="Search by car's brand"
+                  hx-target="#result"
+                  hx-get="{{url_for('search_car')}}"
+                  hx-trigger="input changed delay:0.5s"> -->
+                  <button type="submit" class="btn btn-outline-success">
+                    <i class="bi bi-search"></i>
+                  </button>
+                
+              </div>
+          </form>
       </div>
       <div class="col">
         <a href="{{url_for('new_car')}}" class="btn btn-outline-success float-end">

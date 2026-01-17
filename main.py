@@ -84,12 +84,13 @@ def delete_car(id):
   
   return redirect(url_for('show_cars'))
 
-@app.route('/cars/search')
+@app.route('/cars/search', methods=['GET', 'POST'])
 def search_car():
-  brand = request.args.get('brand')
+  # brand = request.args.get('brand')
+  brand = request.form['brand']
   tmp_cars = []
   for car in cars:
-    if brand in car['brand']:
+    if brand.lower() in car['brand'].lower():
       tmp_cars.append(car)
   
   return render_template('car/search_cars.html',
